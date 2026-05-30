@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GPS / Property Detail</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+    <link href="img/favicon.ico" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .detail-card {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(14, 46, 80, 0.08);
+        }
+        .detail-hero-image {
+            min-height: 420px;
+            object-fit: cover;
+        }
+        .thumb-image {
+            width: 100%;
+            height: 92px;
+            object-fit: cover;
+            cursor: pointer;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: transform .25s ease, border-color .25s ease;
+        }
+        .thumb-image:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            border-radius: 999px;
+            padding: .45rem .95rem;
+            background: rgba(253, 107, 28, 0.12);
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .detail-meta {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        .detail-meta-item {
+            background: #f8fffb;
+            border: 1px solid #e0f2e8;
+            border-radius: 14px;
+            padding: 1rem;
+        }
+        .detail-meta-label {
+            color: #6b7280;
+            font-size: .9rem;
+        }
+        .detail-meta-value {
+            color: #0E2E50;
+            font-weight: 700;
+            margin-top: .25rem;
+        }
+        .amenity-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(14, 46, 80, 0.08);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+            cursor: pointer;
+            transition: transform .25s ease;
+        }
+        .amenity-card:hover {
+            transform: translateY(-3px);
+        }
+        .amenity-card img {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        @media (max-width: 767.98px) {
+            .detail-meta {
+                grid-template-columns: 1fr;
+            }
+            .detail-hero-image {
+                min-height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-xxl bg-white p-0">
+        <div class="container-fluid nav-bar bg-transparent">
+            <nav class="navbar navbar-expand-lg bg-white navbar-light py-0 px-4">
+                <a href="index.html" class="navbar-brand d-flex align-items-center text-center">
+                    <div class="icon p-2 me-2">
+                        <img class="img-fluid" src="img/icon-deal.png" alt="Icon" style="width: 30px; height: 30px;">
+                    </div>
+                    <h1 class="m-0 text-primary">GPS</h1>
+                </a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto">
+                        <a href="index.html" class="nav-item nav-link">Home</a>
+                        <a href="about.html" class="nav-item nav-link">About</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Property</a>
+                            <div class="dropdown-menu rounded-0 m-0">
+                                <a href="property-list.html" class="dropdown-item active">Property List</a>
+                                <a href="property-agent.html" class="dropdown-item">Property Agent</a>
+                            </div>
+                        </div>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu rounded-0 m-0">
+                                <a href="testimonial.html" class="dropdown-item">Testimonial</a>
+                                <a href="404.html" class="dropdown-item">404 Error</a>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="container-fluid header bg-white p-0">
+            <div class="row g-0 align-items-center flex-column-reverse flex-md-row">
+                <div class="col-md-6 p-5 mt-lg-5">
+                    <h1 class="display-5 animated fadeIn mb-4">Property Detail</h1>
+                    <nav aria-label="breadcrumb animated fadeIn">
+                        <ol class="breadcrumb text-uppercase">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item"><a href="property-list.html">Property</a></li>
+                            <li class="breadcrumb-item text-body active" aria-current="page">Detail</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="col-md-6 animated fadeIn">
+                    <img class="img-fluid" src="img/header.jpg" alt="">
+                </div>
+            </div>
+        </div>
+
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-8">
+                        <div class="detail-card p-4">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                                <div>
+                                    <span class="status-pill" id="propertyStatus">Loading status...</span>
+                                    <h2 class="text-primary mt-3 mb-2" id="propertyTitle">Loading property...</h2>
+                                    <p class="mb-0"><i class="fa fa-map-marker-alt text-primary me-2"></i><span id="propertyLocation">Loading location...</span></p>
+                                </div>
+                                <div class="text-lg-end">
+                                    <h3 class="text-primary mb-0" id="propertyPrice">Price on request</h3>
+                                </div>
+                            </div>
+
+                            <div id="propertySlider" class="carousel slide mb-3" data-bs-ride="carousel">
+                                <div id="sliderInner" class="carousel-inner rounded-3 overflow-hidden"></div>
+                                <button class="carousel-control-prev" type="button" data-bs-target="#propertySlider" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#propertySlider" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon"></span>
+                                </button>
+                            </div>
+
+                            <div id="thumbnailGrid" class="row g-2 mb-4"></div>
+
+                            <div class="detail-meta mb-4">
+                                <div class="detail-meta-item">
+                                    <div class="detail-meta-label">Area</div>
+                                    <div class="detail-meta-value" id="propertyArea">-</div>
+                                </div>
+                                <div class="detail-meta-item">
+                                    <div class="detail-meta-label">Bedrooms</div>
+                                    <div class="detail-meta-value" id="propertyBedrooms">-</div>
+                                </div>
+                                <div class="detail-meta-item">
+                                    <div class="detail-meta-label">Bathrooms</div>
+                                    <div class="detail-meta-value" id="propertyBathrooms">-</div>
+                                </div>
+                            </div>
+
+                            <h4 class="mb-3">Overview</h4>
+                            <p id="propertyDescription" class="mb-0">Property details loading...</p>
+                        </div>
+
+                        <div class="detail-card p-4 mt-4">
+                            <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap mb-4">
+                                <div>
+                                    <h4 class="mb-1">Amenities</h4>
+                                    <p class="mb-0 text-muted">Project features and highlights</p>
+                                </div>
+                                <button id="brochureBtn" class="btn btn-primary" style="display:none">
+                                    <i class="fa fa-download me-2"></i>Download Brochure
+                                </button>
+                            </div>
+                            <div class="row g-3" id="amenitiesGrid"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="detail-card p-4">
+                            <h4 class="mb-3">Enquiry Form</h4>
+                            <form id="leadForm">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control" id="name" placeholder="Your Name" required>
+                                            <small class="text-danger d-none" id="err-name">Name is required</small>
+                                            <label for="name">Your Name</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <input type="tel" class="form-control" id="phone" placeholder="Phone Number" required>
+                                            <small class="text-danger d-none" id="err-phone">Phone number is required</small>
+                                            <label for="phone">Phone Number</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="email" placeholder="Your Email" required>
+                                            <small class="text-danger d-none" id="err-email">Valid email is required</small>
+                                            <label for="email">Your Email</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control" id="subject" placeholder="Subject" required>
+                                            <small class="text-danger d-none" id="err-subject">Subject is required</small>
+                                            <label for="subject">Subject</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <textarea class="form-control" placeholder="Leave a message here" id="message" style="height: 140px"></textarea>
+                                            <label for="message">Message</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn-primary w-100 py-3" type="submit">Send Message</button>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="button" class="btn btn-success w-100 py-3" onclick="whatsappLead()">
+                                            <i class="fab fa-whatsapp me-2"></i>WhatsApp Enquiry
+                                        </button>
+                                    </div>
+                                    <div class="col-12">
+                                        <a href="property-list.html" class="btn btn-outline-primary w-100 py-3">Back to Listings</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="amenityModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="amenityTitle"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <img id="amenityImage" style="width:250px;height:250px;object-fit:cover;border-radius:10px" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid bg-dark text-white-50 footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Get In Touch</h5>
+                        <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>Location, City, Country</p>
+                        <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
+                        <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@example.com</p>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Quick Links</h5>
+                        <a class="btn btn-link text-white-50" href="about.html">About Us</a>
+                        <a class="btn btn-link text-white-50" href="contact.html">Contact Us</a>
+                        <a class="btn btn-link text-white-50" href="property-list.html">Our Properties</a>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Photo Gallery</h5>
+                        <div class="row g-2 pt-2">
+                            <div class="col-4"><img class="img-fluid rounded bg-light p-1" src="img/property-1.jpg" alt=""></div>
+                            <div class="col-4"><img class="img-fluid rounded bg-light p-1" src="img/property-2.jpg" alt=""></div>
+                            <div class="col-4"><img class="img-fluid rounded bg-light p-1" src="img/property-3.jpg" alt=""></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Newsletter</h5>
+                        <p>Property updates aur offers ke liye connected rahiye.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        function openAmenity(name, img) {
+            document.getElementById("amenityTitle").innerText = name;
+            document.getElementById("amenityImage").src = img;
+            new bootstrap.Modal(document.getElementById("amenityModal")).show();
+        }
+
+        document.addEventListener("DOMContentLoaded", async function () {
+            const propertyId = new URLSearchParams(window.location.search).get("id");
+            if (!propertyId) return;
+
+            const STORAGE_KEY = "brochure_allowed_" + propertyId;
+            const EXPIRE_HOURS = 24;
+            const sliderInner = document.getElementById("sliderInner");
+            const thumbnailGrid = document.getElementById("thumbnailGrid");
+            const amenitiesGrid = document.getElementById("amenitiesGrid");
+            const brochureBtn = document.getElementById("brochureBtn");
+            let brochureUrl = null;
+
+            function showError(id, show) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.toggle("d-none", !show);
+                }
+            }
+
+            function isBrochureAllowed() {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (!saved) return false;
+
+                try {
+                    const obj = JSON.parse(saved);
+                    return ((Date.now() - obj.time) / (1000 * 60 * 60)) < EXPIRE_HOURS;
+                } catch (error) {
+                    return false;
+                }
+            }
+
+            try {
+                const res = await fetch("backend/api/get-property.php?id=" + propertyId);
+                const data = await res.json();
+
+                if (!data.property || data.error) {
+                    document.getElementById("propertyTitle").textContent = "Property not found";
+                    return;
+                }
+
+                const property = data.property;
+                const images = data.images || [];
+                const amenities = data.amenities || [];
+                const fallbackImage = property.display_image ? "uploads/" + property.display_image : "img/property-1.jpg";
+
+                document.title = `GPS / ${property.title}`;
+                document.getElementById("propertyTitle").innerText = property.title;
+                document.getElementById("propertyPrice").innerText = property.price || "Price on request";
+                document.getElementById("propertyLocation").innerText = property.location || "Location update coming soon";
+                document.getElementById("propertyArea").innerText = `${property.area || "NA"} Sqft`;
+                document.getElementById("propertyBedrooms").innerText = `${property.bedrooms || 0} Bedrooms`;
+                document.getElementById("propertyBathrooms").innerText = `${property.bathrooms || 0} Bathrooms`;
+                document.getElementById("propertyDescription").innerText = property.description || "Detailed description will be updated soon.";
+                document.getElementById("propertyStatus").innerHTML = `<i class="fa fa-building"></i> ${property.status || "Property Update"}`;
+
+                sliderInner.innerHTML = "";
+                thumbnailGrid.innerHTML = "";
+                const gallery = images.length ? images : [{ image: property.display_image || property.image }];
+
+                gallery.forEach((img, index) => {
+                    const src = img.image ? `uploads/${img.image}` : fallbackImage;
+                    sliderInner.innerHTML += `
+                        <div class="carousel-item ${index === 0 ? "active" : ""}">
+                            <img src="${src}" class="d-block w-100 detail-hero-image" alt="${property.title}">
+                        </div>`;
+                    thumbnailGrid.innerHTML += `
+                        <div class="col-3 col-sm-2">
+                            <img src="${src}" class="thumb-image" data-bs-target="#propertySlider" data-bs-slide-to="${index}" alt="${property.title}">
+                        </div>`;
+                });
+
+                amenitiesGrid.innerHTML = "";
+                if (!amenities.length) {
+                    amenitiesGrid.innerHTML = `<div class="col-12"><p class="text-muted mb-0">Amenities update coming soon.</p></div>`;
+                } else {
+                    amenities.forEach((amenity) => {
+                        const imagePath = `uploads/${amenity.image}`;
+                        amenitiesGrid.innerHTML += `
+                            <div class="col-md-6">
+                                <div class="amenity-card" onclick="openAmenity('${String(amenity.name).replace(/'/g, "\\'")}','${imagePath}')">
+                                    <img src="${imagePath}" alt="${amenity.name}">
+                                    <div>
+                                        <h6 class="mb-1">${amenity.name}</h6>
+                                        <small class="text-muted">Click to preview</small>
+                                    </div>
+                                </div>
+                            </div>`;
+                    });
+                }
+
+                if (property.brochure) {
+                    brochureUrl = "uploads/" + property.brochure;
+                    brochureBtn.style.display = "inline-block";
+                }
+            } catch (error) {
+                console.error("Property detail load failed:", error);
+            }
+
+            brochureBtn.addEventListener("click", function () {
+                if (isBrochureAllowed() && brochureUrl) {
+                    window.open(brochureUrl, "_blank");
+                    return;
+                }
+
+                const name = document.getElementById("name");
+                const phone = document.getElementById("phone");
+                const email = document.getElementById("email");
+                const subject = document.getElementById("subject");
+                let hasError = false;
+
+                showError("err-name", false);
+                showError("err-phone", false);
+                showError("err-email", false);
+                showError("err-subject", false);
+
+                if (!name.value.trim()) {
+                    showError("err-name", true);
+                    hasError = true;
+                }
+                if (!phone.value.trim()) {
+                    showError("err-phone", true);
+                    hasError = true;
+                }
+                if (!email.value.trim() || !email.checkValidity()) {
+                    showError("err-email", true);
+                    hasError = true;
+                }
+                if (!subject.value.trim()) {
+                    showError("err-subject", true);
+                    hasError = true;
+                }
+
+                if (hasError) {
+                    document.getElementById("leadForm").scrollIntoView({ behavior: "smooth" });
+                    return;
+                }
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ allowed: true, time: Date.now() }));
+                if (brochureUrl) {
+                    window.open(brochureUrl, "_blank");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
